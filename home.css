@@ -44,3 +44,6 @@ body.lx:has(#cookie:not([hidden])) .lx-text{padding-bottom:90px}
 .lx .actions{flex-wrap:nowrap}.lx .lx-btn{padding:11px 14px;font-size:14px;white-space:nowrap}.lx .lx-link{font-size:14px;white-space:nowrap}
 }
 @media(max-width:700px) and (max-height:720px){.lx .sub{display:none}}
+@media(min-width:1001px){.lx-tile{aspect-ratio:auto;height:min(68vh,620px)}.lx-tile img{object-position:50% 30%}.lx-about>img{max-width:588px;justify-self:center}}
+@media(min-width:1800px){.lx section:not(.lx-hero):not(.lx-strip):not(.lx-cta){padding-left:calc((100% - 1600px)/2);padding-right:calc((100% - 1600px)/2)}.lx .sub{font-size:21px;max-width:520px}.lx-facts,.lx-tile span{font-size:16px}.lx h1{font-size:96px}}
+@media(min-width:1800px){.lx-hero:after{background:linear-gradient(90deg,#0f0d0c 44%,#0f0d0c00 68%),linear-gradient(0deg,#0f0d0c,#0f0d0c00 18%)}}
