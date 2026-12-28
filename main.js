@@ -19,7 +19,7 @@ if(c){var w=document.createElement('a');w.className='btn write';w.href='#contact
 var imgs=[].slice.call(document.querySelectorAll('.gallery img'));
 if(!imgs.length||!window.HTMLDialogElement)return;
 var d=document.createElement('dialog'),i=0,x=null;d.className='zoom';
-d.innerHTML='<img alt=""><button class="x" aria-label="Закрыть">×</button><button class="prev" aria-label="Назад">‹</button><button class="next" aria-label="Вперёд">›</button><div class="bar"><span></span><a class="want" target="_blank" rel="noopener">Хочу такую съёмку</a></div>';
+d.innerHTML='<img alt=""><button class="x" aria-label="Закрыть">×</button><button class="prev" aria-label="Назад">‹</button><button class="next" aria-label="Вперёд">›</button><div class="bar"><span></span><a class="want" href="https://wa.me/79871478733" target="_blank" rel="noopener">Хочу такую съёмку</a></div>';
 document.body.appendChild(d);var big=d.querySelector('img');
 var num=d.querySelector('.bar span'),want=d.querySelector('.want');
 function show(n){i=(n+imgs.length)%imgs.length;var m=imgs[i],f=(m.getAttribute('src').match(/(\d+)\.\w+$/)||[])[1];big.src=m.src;big.alt=m.alt;num.textContent=(i+1)+' / '+imgs.length;
