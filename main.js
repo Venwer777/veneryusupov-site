@@ -19,12 +19,22 @@ if(c){var w=document.createElement('a');w.className='btn write';w.href='#contact
 var imgs=[].slice.call(document.querySelectorAll('.gallery img'));
 if(!imgs.length||!window.HTMLDialogElement)return;
 var d=document.createElement('dialog'),i=0,x=null;d.className='zoom';
-d.innerHTML='<img alt=""><button class="x" aria-label="Закрыть">×</button><button class="prev" aria-label="Назад">‹</button><button class="next" aria-label="Вперёд">›</button>';
+d.innerHTML='<img alt=""><button class="x" aria-label="Закрыть">×</button><button class="prev" aria-label="Назад">‹</button><button class="next" aria-label="Вперёд">›</button><div class="bar"><span></span><a class="want" target="_blank" rel="noopener">Хочу такую съёмку</a></div>';
 document.body.appendChild(d);var big=d.querySelector('img');
-function show(n){i=(n+imgs.length)%imgs.length;big.src=imgs[i].src;big.alt=imgs[i].alt}
+var num=d.querySelector('.bar span'),want=d.querySelector('.want');
+function show(n){i=(n+imgs.length)%imgs.length;var m=imgs[i],f=(m.getAttribute('src').match(/(\d+)\.\w+$/)||[])[1];big.src=m.src;big.alt=m.alt;num.textContent=(i+1)+' / '+imgs.length;
+ want.href='https://wa.me/79871478733?text='+encodeURIComponent('Здравствуйте! Хочу съёмку, как на фото'+(f?' №'+f:'')+' с вашего сайта.');
+ [i+1,i-1].forEach(function(k){new Image().src=imgs[(k+imgs.length)%imgs.length].src})}
 imgs.forEach(function(m,n){m.tabIndex=0;function open(){show(n);d.showModal()}m.addEventListener('click',open);m.addEventListener('keydown',function(e){if(e.key==='Enter')open()})});
 d.addEventListener('click',function(e){var k=e.target.className;if(k==='prev')show(i-1);else if(k==='next')show(i+1);else d.close()});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
 d.addEventListener('touchstart',function(e){x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
 d.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>50){e.preventDefault();show(i+(dx<0?1:-1))}x=null});
+})();
+(function(){
+var h=document.querySelector('body>header');
+if(h){var f=function(){h.classList.toggle('solid',window.scrollY>24)};window.addEventListener('scroll',f,{passive:true});f()}
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{rootMargin:'0px 0px -40px'});
+[].forEach.call(document.querySelectorAll('main>section'),function(s){if(s.getBoundingClientRect().top>window.innerHeight){s.classList.add('rv');o.observe(s)}});
 })();
