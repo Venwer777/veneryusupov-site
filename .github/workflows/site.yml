@@ -1,0 +1,93 @@
+name: Фото и проверка сайта
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Сделать WebP-копии
+        run: |
+          python - <<'PY'
+          import glob, os, re
+          from PIL import Image, ImageOps
+          os.makedirs('webp', exist_ok=True)
+          made = {}
+          for f in sorted(glob.glob('photo/*')):
+              name, ext = os.path.splitext(os.path.basename(f))
+              if ext.lower() not in ('.jpg', '.jpeg', '.png'):
+                  continue
+              src = Image.open(f)
+              icc = src.info.get('icc_profile')
+              im = ImageOps.exif_transpose(src).convert('RGB')
+              widths = ([600] if 600 < im.width * 0.8 else []) + [min(im.width, 1200)]
+              for w in widths:
+                  out = f'webp/{name}-{w}.webp'
+                  if not os.path.exists(out):
+                      size = (w, round(im.height * w / im.width))
+                      im.resize(size, Image.LANCZOS).save(out, quality=82, method=6, icc_profile=icc)
+                      print('создано', out)
+              made[f] = (widths, im.size)
+          # добавить srcset снимкам на страницах, у которых его ещё нет
+          for page in glob.glob('*.html'):
+              html = open(page, encoding='utf-8').read()
+              def fix(m):
+                  tag = m[0]
+                  s = re.search(r'src="/?(photo/[^"]+)"', tag)
+                  if 'srcset=' in tag or not s or s[1] not in made:
+                      return tag
+                  widths, (wd, ht) = made[s[1]]
+                  name = os.path.splitext(os.path.basename(s[1]))[0]
+                  srcset = ', '.join(f'webp/{name}-{w}.webp {w}w' for w in widths)
+                  add = f' srcset="{srcset}" sizes="(max-width:500px) 90vw, (max-width:1000px) 45vw, 568px"'
+                  if 'width=' not in tag:
+                      add += f' width="{wd}" height="{ht}"'
+                  return tag[:4] + add + tag[4:]
+              new = re.sub(r'<img\b[^>]*>', fix, html)
+              if new != html:
+                  open(page, 'w', encoding='utf-8').write(new)
+          PY
+      - name: Сохранить и опубликовать
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add webp *.html
+          if ! git diff --cached --quiet; then
+            git commit -m "WebP-копии фото"
+            git pull --rebase
+            git push
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+      - name: Проверить ссылки и фото
+        run: |
+          python - <<'PY'
+          import glob, os, re, sys
+          bad = []
+          for page in glob.glob('*.html'):
+              html = open(page, encoding='utf-8').read()
+              refs = re.findall(r'\s(?:src|href)="([^"]+)"', html)
+              for s in re.findall(r'\ssrcset="([^"]+)"', html):
+                  refs += [p.split()[0] for p in s.split(',') if p.strip()]
+              for ref in refs:
+                  if re.match(r'[a-z]+:|//|#', ref):
+                      continue
+                  path = ref.split('#')[0].split('?')[0].lstrip('/') or 'index.html'
+                  if not (os.path.isfile(path) or os.path.isfile(path + '.html')):
+                      bad.append(f'{page}: нет файла {ref}')
+          for need in ('style.css', 'main.js', 'CNAME', 'sitemap.xml', 'robots.txt'):
+              if not os.path.isfile(need):
+                  bad.append(f'нет файла {need}')
+          print('\n'.join(bad) or 'Всё на месте')
+          sys.exit(1 if bad else 0)
+          PY
