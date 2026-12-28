@@ -47,3 +47,13 @@ body.lx:has(#cookie:not([hidden])) .lx-text{padding-bottom:90px}
 @media(min-width:1001px){.lx-tile{aspect-ratio:auto;height:min(68vh,620px)}.lx-tile img{object-position:50% 30%}.lx-about>img{max-width:588px;justify-self:center}}
 @media(min-width:1800px){.lx section:not(.lx-hero):not(.lx-strip):not(.lx-cta){padding-left:calc((100% - 1600px)/2);padding-right:calc((100% - 1600px)/2)}.lx .sub{font-size:21px;max-width:520px}.lx-facts,.lx-tile span{font-size:16px}.lx h1{font-size:96px}}
 @media(min-width:1800px){.lx-hero:after{background:linear-gradient(90deg,#0f0d0c 44%,#0f0d0c00 68%),linear-gradient(0deg,#0f0d0c,#0f0d0c00 18%)}}
+.lx-page header{position:static;border-bottom:1px solid #2a2521}
+.lx-page section{padding-top:56px}.lx-page main>section:first-child h1,.lx-page main h1{font-size:clamp(38px,5vw,68px)}
+.lx-page .gallery img{border-radius:2px}
+.lx-page .contact{background:#171412}.lx-page .contact .btn:first-child,.lx-page .from .btn{background:var(--sand);border-color:var(--sand);color:#121212}
+.lx-page .reviews article{background:none;border:0;border-left:1px solid #4a4038;border-radius:0}
+.lx-page .cats a{border-color:var(--sand)}
+.lx-page footer{border-top:1px solid #2a2521}
+@media(max-width:700px){.lx nav a[href$="#about"]{display:none}.lx-page h1{font-size:36px}}
+
+.lx-page section[style] .btn:first-child{background:var(--sand);border-color:var(--sand);color:#121212}
