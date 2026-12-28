@@ -15,7 +15,7 @@ box.addEventListener('click',function(e){var c=e.target.getAttribute('data-c');i
 (function(){
 var c=document.getElementById('contact');
 if(c){var w=document.createElement('a');w.className='btn write';w.href='#contact';w.textContent='Написать';document.body.appendChild(w);
- if('IntersectionObserver' in window){var seen=new Map(),h=document.querySelector('.hero'),o=new IntersectionObserver(function(e){e.forEach(function(x){seen.set(x.target,x.isIntersecting)});w.style.visibility=Array.from(seen.values()).some(Boolean)?'hidden':''});o.observe(c);if(h)o.observe(h);}}
+ if('IntersectionObserver' in window){var seen=new Map(),h=document.querySelector('.hero,.lx-hero'),o=new IntersectionObserver(function(e){e.forEach(function(x){seen.set(x.target,x.isIntersecting)});w.style.visibility=Array.from(seen.values()).some(Boolean)?'hidden':''});o.observe(c);if(h)o.observe(h);}}
 var imgs=[].slice.call(document.querySelectorAll('.gallery img'));
 if(!imgs.length||!window.HTMLDialogElement)return;
 var d=document.createElement('dialog'),i=0,x=null;d.className='zoom';
