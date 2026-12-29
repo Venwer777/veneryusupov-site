@@ -1,4 +1,13 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Страница не найдена — Венер Юсупов</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/home.css">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><script>
+/* Старые ссылки на галереи клиентов ведут на диск Wfolio */
+(function(){
+  var p=location.pathname.replace(/\/+$/,''), m;
+  if((m=p.match(/^\/disk\/(.+)$/)) || (m=p.match(/^\/(\d{2}-\d{2}-\d{4}-.+)$/)) || (m=p.match(/^\/([a-z0-9-]+-(?=[a-z]*\d)[a-z0-9]{6}(\/.*)?)$/))){
+    location.replace('https://vener.wfolio.pro/disk/'+m[1]+location.search+location.hash);
+  }
+})();
+</script>
+<title>Страница не найдена — Венер Юсупов</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/home.css">
 </head>
 <body class="lx lx-page"><header><a class="logo" href="/">Vener Yusupov<small>Photographer</small></a><nav><a href="/#works">Портфолио</a><a href="/uslugi">Услуги и цены</a><a href="/#about">О фотографе</a><a href="/otzyvy">Отзывы</a><a href="/kontakty">Контакты</a><a class="book" href="/kontakty">Записаться</a></nav></header><section style="text-align:center"><h1>Страница не найдена</h1><p>Возможно, адрес изменился после обновления сайта.</p><p><a class="btn" href="/">На главную</a> <a class="btn" href="/uslugi">Услуги и цены</a></p></section></body></html>
